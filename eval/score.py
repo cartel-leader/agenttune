@@ -196,6 +196,47 @@ def run_self_test(tools_path: Path) -> None:
 
     print("SELF-TEST PASSED: 3/3 gold passed, 10/10 broken outputs caught.")
 
+def parse_functiongemma_output(raw_output: str) -> dict:
+    """Parse FunctionGemma's <start_function_call>call:name{k:<escape>v<escape>}<end_function_call>."""
+    if "<start_function_call>" not in raw_output:
+        return {"tool": None, "args": {}}
+
+    blocks = re.findall(r"<start_function_call>(.*?)<end_function_call>", raw_output, flags=re.DOTALL)
+    if not blocks:
+        raise OutputParseError("Unclosed <start_function_call> block")
+    if len(blocks) > 1:
+        raise OutputParseError(f"multiple_tool_calls: emitted {len(blocks)} calls")
+
+    call_body = blocks[0].strip()
+    m = re.match(r"^call:([a-zA-Z0-9_]+)\{(.*)\}$", call_body, flags=re.DOTALL)
+    if not m:
+        raise OutputParseError(f"Malformed call syntax: {call_body}")
+
+    tool_name, raw_args = m.group(1), m.group(2).strip()
+    if not raw_args:
+        return {"tool": tool_name, "args": {}}
+
+    # Convert FunctionGemma key:<escape>val<escape> pairs into valid JSON
+    escaped_str_pattern = r"([a-zA-Z0-9_]+):<escape>(.*?)<escape>"
+    args: dict = {}
+    pos = 0
+    for item in re.finditer(r"([a-zA-Z0-9_]+):(?:<escape>(.*?)<escape>|([^,}]+))", raw_args, flags=re.DOTALL):
+        key = item.group(1)
+        if item.group(2) is not None:
+            args[key] = item.group(2)
+        else:
+            val_raw = item.group(3).strip()
+            try:
+                args[key] = json.loads(val_raw)
+            except json.JSONDecodeError:
+                args[key] = val_raw
+        pos = item.end()
+
+    if not args and raw_args:
+        raise OutputParseError(f"Could not parse arguments: {raw_args}")
+
+    return {"tool": tool_name, "args": args}
+
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
