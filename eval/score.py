@@ -26,7 +26,7 @@ def parse_model_output(raw_output: str) -> dict:
     Isolated parser so Groq / FunctionGemma formats can be swapped cleanly.
     Returns {"tool": str | None, "args": dict}. Raises OutputParseError on broken JSON.
     """
-    text = raw_output.strip()
+    text = raw_output.strip() 
     if text.startswith("```"):
         text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.DOTALL).strip()
 
@@ -80,6 +80,7 @@ def compare_prediction(expected: dict, pred: dict, valid_props: dict[str, set[st
         if pred_tool is not None:
             return False, f"false_positive_tool: called '{pred_tool}' when no tool expected"
         return True, "ok"
+    
 
     # 2. Tool selection check
     if pred_tool is None:
