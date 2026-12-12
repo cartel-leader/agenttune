@@ -49,3 +49,29 @@
 1. **Over-Refusal on Hinglish & Custom Tools (`missed_tool`):** Refuses Hinglish prompts and tools like `search_knowledge_base`, `list_users`, and `forget` with generic apology text instead of calling the tool.
 2. **`list_channels` Trigger-Happy Collapse (`wrong_tool`):** Defaults to `list_channels{}` even when an explicit `channel_id` (e.g., `C0CPP0Y5EER`) is already provided or when `list_users` / `search_knowledge_base` is requested.
 3. **Memory vs. Reminder Confusion (`wrong_tool`):** Confuses `remember` with `set_reminder` or `forget` on phrases like *"Remember that..."* and hallucinates fake `channel_id` values.
+
+---
+
+# Stage 2 Decisions: Training & Dev Data
+
+## 1. Dataset Size & Failure-Driven Category Mix (~850 Training Rows)
+- **Total Target:** ~850 post-dedup examples (split 85% train / 15% validation), plus a separate 50-example hand-verified `data/dev.jsonl` for Stage 4 error analysis.
+- **Category Allocation (weighted by Stage 1 failure modes):**
+  - `direct_hinglish_en` (350 rows): English + Romanized Hinglish prompts across all 11 tools to eliminate the base model's over-refusal (`missed_tool`).
+  - `explicit_id_vs_lookup` (150 rows): Contrastive pairs separating explicit `channel_id` calls from `#channel` lookup-first (`list_channels`) calls to fix trigger-happy `list_channels` collapse.
+  - `memory_vs_reminder` (150 rows): Contrastive examples separating `remember`, `forget`, `set_reminder`, and `schedule_recurring_message` to eliminate keyword confusion and hallucinated `channel_id` values.
+  - `confusing_pairs_rag` (100 rows): `get_channel_history` (recent channel messages) vs. `search_knowledge_base` (past decisions/owners), and `list_users` vs. `list_channels`.
+  - `no_tool_ambiguous` (100 rows): Casual chat, general questions, and incomplete requests missing required arguments (`tool: null`).
+
+## 2. Multi-Turn Handling in `lookup_first`
+- **Rule:** Train **Turn 1 routing only** (`list_channels{}`) in v1.
+- **Why:** Matches `SPEC.md` and `data/test.jsonl`. Adding Turn 2 tool-response synthesis changes the evaluation contract mid-v1; multi-turn execution chains are deferred to v2.
+
+## 3. Language, Noise & Ambiguity Ratios
+- **Hinglish (Romanized Hindi + English):** ~35% of dataset (reflects real workspace prompts like `"kal 5 baje"`, `"bhej do"`, `"dikhao"`).
+- **Natural Typos & Casual Casing:** ~10% of dataset (e.g., missing apostrophes, lowercase channel IDs/names, minor spelling slips like `"remnd"` or `"msg"`).
+- **Incomplete / Ambiguous Prompts (`tool: null`):** ~15% of dataset.
+
+## 4. Deduplication & Leakage Threshold
+- **Library:** `rapidfuzz` (`fuzz.token_sort_ratio`).
+- **Rule:** Reject any generated prompt with similarity **`>= 85`** against `data/test.jsonl` or `data/dev.jsonl` (zero leakage), and **`>= 90`** against already accepted training rows.
