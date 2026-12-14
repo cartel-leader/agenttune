@@ -22,7 +22,7 @@ FULL_BUCKETS = {
     ),
     "explicit_id_vs_lookup": (
         150,
-        "Generate contrastive pairs (~45% Hinglish, ~55% English): half with explicit channel IDs (e.g. C0CPP0Y5EER) calling send_message or get_channel_history, "
+        "Generate contrastive pairs (~45% Hinglish, ~55% English): half with explicit channel IDs (e.g. CXXXXXXXXXX) calling send_message or get_channel_history, "
         "and half mentioning #channel names (#general, #deployments, #random, #backend, #alerts, #support) where expected tool MUST be list_channels with args {}.",
     ),
     "memory_vs_reminder": (
