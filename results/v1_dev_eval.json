@@ -1,0 +1,76 @@
+{
+  "overall": "37/50 (74.0%)",
+  "by_category": {
+    "direct_tool": "18/25 (72.0%)",
+    "lookup_first": "8/8 (100.0%)",
+    "confusing_pairs": "5/7 (71.4%)",
+    "no_tool_ambiguous": "6/10 (60.0%)"
+  },
+  "failures": [
+    {
+      "id": "d14",
+      "category": "direct_tool",
+      "reason": "Key mismatch: got ['fact'], expected ['category', 'fact']"
+    },
+    {
+      "id": "d15",
+      "category": "direct_tool",
+      "reason": "Key mismatch: got ['fact'], expected ['category', 'fact']"
+    },
+    {
+      "id": "d16",
+      "category": "direct_tool",
+      "reason": "tool_mismatch: expected 'remember', got 'forget'"
+    },
+    {
+      "id": "d19",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-16T16:15:00', expected '2026-12-15T16:15:00'"
+    },
+    {
+      "id": "d21",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-16T15:00:00', expected '2026-12-15T13:00:00'"
+    },
+    {
+      "id": "d22",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'cron_expr': got '0 11 * * 1', expected '0 11 * * 2,4'"
+    },
+    {
+      "id": "d23",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'cron_expr': got '0 9 * * *', expected '0 21 * * 0'"
+    },
+    {
+      "id": "d36",
+      "category": "confusing_pairs",
+      "reason": "tool_mismatch: expected 'remember', got 'forget'"
+    },
+    {
+      "id": "d39",
+      "category": "confusing_pairs",
+      "reason": "Exact mismatch on 'cron_expr': got '0 8 * * *', expected '30 8 * * *'"
+    },
+    {
+      "id": "d45",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'send_message'"
+    },
+    {
+      "id": "d46",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'send_message'"
+    },
+    {
+      "id": "d47",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'list_channels'"
+    },
+    {
+      "id": "d49",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'schedule_recurring_message'"
+    }
+  ]
+}
