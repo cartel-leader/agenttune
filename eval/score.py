@@ -239,10 +239,10 @@ def parse_functiongemma_output(raw_output: str) -> dict:
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[1]
-    tools_file = root / "data" / "tools.json"
-    if "--self-test" in sys.argv:
-        run_self_test(tools_file)
-    else:
-        report = evaluate(root / "data" / "test.jsonl", root / "results" / "predictions.jsonl", tools_file)
-        print(json.dumps(report, indent=2))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--gold", type=Path, default=root / "data" / "test.jsonl")
+    parser.add_argument("--pred", type=Path, default=root / "results" / "predictions.jsonl")
+    parser.add_argument("--tools", type=Path, default=tools_file)
+    args = parser.parse_args()
+    report = evaluate(args.gold, args.pred, args.tools)
