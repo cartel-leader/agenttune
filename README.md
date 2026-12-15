@@ -2,6 +2,10 @@
 
 **Fine-Tuning Small Language Models (`FunctionGemma-270M`) for Production Slack Tool-Calling**
 
+[![Model on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Model-agenttune--functiongemma--270m--v2-yellow)](https://huggingface.co/smehtagarv/agenttune-functiongemma-270m-v2)
+[![Dataset on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-agenttune--slack--tool--calling-blue)](https://huggingface.co/datasets/smehtagarv/agenttune-slack-tool-calling)
+[![Companion Bot](https://img.shields.io/badge/GitHub-Mini__Clawdbot-black)](https://github.com/cartel-leader/Mini_Clawdbot)
+
 ## Problem Statement
 
 Production Slack assistants like [`Mini_Clawdbot`](https://github.com/cartel-leader/Mini_Clawdbot) rely on large cloud LLMs (`openai/gpt-oss-120b` via Groq) for every incoming message, incurring `~1.35 s` median latency and recurring API token overhead even for routine single-step actions (`list_channels`, `set_reminder`, `send_message`). However, deploying an off-the-shelf 270M Small Language Model (`google/functiongemma-270m-it`) zero-shot fails on custom workspace schemas, Hinglish phrasing, and ambiguity abstention (`38.2%` strict test accuracy).
@@ -180,7 +184,8 @@ python eval/score.py --gold data/test.jsonl --pred results/pred_v2_test.jsonl
 # 3. Run a single ablation seed or full multi-seed sweep (requires CUDA GPU)
 python -c "from pathlib import Path; from scripts.run_ablation import run_single_seed; run_single_seed('v2_baseline', 'data/train_v2.jsonl', 1.0, 16, 42, Path('results/ablations'))"
 
-# 4. Register the quantized Q8_0 GGUF model in local Ollama (Apple Silicon / CPU)
+# 4. Download the quantized Q8_0 GGUF (~290 MB) from Hugging Face & register in Ollama
+huggingface-cli download smehtagarv/agenttune-functiongemma-270m-v2 agenttune-functiongemma-270m-v2-q8_0.gguf --local-dir artifacts
 ollama create agenttune-v2 -f Modelfile
 ollama list
 ```
