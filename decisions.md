@@ -1,6 +1,6 @@
 # Engineering & Experimental Decisions (`AgentTune`)
 
-This log documents the architectural, data, evaluation, and experimental choices made across **Stages 0–5**, along with the empirical evidence and caveats behind each decision.
+This log documents the architectural, data, evaluation, and experimental choices made across **Stages 0–6**, along with the empirical evidence and caveats behind each decision.
 
 ---
 
@@ -57,7 +57,7 @@ This log documents the architectural, data, evaluation, and experimental choices
 
 ### 2. Optimization & Validation Checkpoint Policy
 - **Hyperparameters:** `lr=2e-4`, cosine schedule with `warmup_ratio=0.06`, `num_train_epochs=3`, effective batch size `8` (`batch_size=4`, `grad_accum=2`), `optim="adamw_8bit"`, `weight_decay=0.01`, `max_grad_norm=1.0`, `max_seq_length=2048`.
-- **Checkpointing & `v1` Outcome:** Evaluated on `data/val.jsonl` every `25` steps with `load_best_model_at_end=True`. `v1` achieved `0` parse/schema errors and **74.0% (`37/50`)** on `data/dev.jsonl` (`+35.8%` over base), triggering targeted Stage 4 error analysis.
+- **Checkpointing & `v1` Outcome:** Evaluated on `data/val.jsonl` every `25` steps with `load_best_model_at_end=True`. `v1` achieved `0` parse/schema errors and **74.0% (`37/50`)** on `data/dev.jsonl` (`+35.8 pts` over base), triggering targeted Stage 4 error analysis.
 
 ---
 
@@ -70,17 +70,40 @@ This log documents the architectural, data, evaluation, and experimental choices
 
 ### 2. Targeted `v2` Fixes & Locked Test Evaluation
 - **Changes Applied:** Scrubbed `(e.g. C0CPP0Y5EER)` to `(e.g. CXXXXXXXXXX)` in `build_dev_prompt` and generated 200 targeted hard examples (`data/generate_v2_hard.py`: 120 date/cron math, 40 missing-slot abstentions, 40 contrasted `remember`/`forget` pairs) to create `data/train_v2.jsonl` (`922` rows), keeping LoRA hyperparameters unchanged.
-- **Outcome:** Dev accuracy jumped from **74.0% (`37/50`) to 88.0% (`44/50`)** (`seed=42`). Following our stopping rule, `v2` was locked and evaluated **once** on `data/test.jsonl`, achieving **82.7% (`91/110`) strict** and **86.4% (`95/110`) functional accuracy** (`+44.5%` / `+48.2%` over base).
+- **Outcome:** Dev accuracy jumped from **74.0% (`37/50`) to 88.0% (`44/50`)** (`seed=42`). Following our stopping rule, `v2` was locked and evaluated **once** on `data/test.jsonl`, achieving **82.7% (`91/110`) strict** and **86.4% (`95/110`) functional accuracy** (`+44.5 pts` / `+48.2 pts` over base).
 
 ---
 
 ## Stage 5: Controlled Ablations & Test-Set Integrity Policy
 
 ### 1. Multi-Seed Ablation Findings & Caveats (`data/dev.jsonl`, 18 Runs)
-- **Targeted Hard Slice + Volume (`abl_no_target200`):** Removing the 200 hard examples dropped 3-seed mean dev accuracy from **87.3% to 71.3%** (`-16.0%`, non-overlapping ranges). Note that this comparison varies both targeted slice composition and dataset size (`922` vs. `722` rows), prompt ID-leak scrubbing was not ablated separately, and dev accuracy benefits from designing those 200 rows after auditing `v1` dev failures (which explains the gap between `87.3%` dev mean and `82.7%` strict test accuracy).
-- **Data Scaling (`abl_data_25pct` → `50pct` → `100pct`):** Mean dev accuracy scaled monotonically from **59.3% (`230` rows) → 78.7% (`460` rows) → 87.3% (`922` rows)** with low cross-seed variance (`±1%–2%`). Because `num_train_epochs=3` was held constant, smaller subsets also ran proportionally fewer optimizer steps (`87` and `174` vs. `348`), confounding data volume with step budget.
-- **LoRA Rank Capacity (`r=8` vs. `r=16` vs. `r=32`):** `r=8` (`1.90M` params) retained **86.0%** (`-1.3%`), while `r=32` (`7.59M` params) reached **92.7%** (`90.0%–94.0%`). Because `+5.3%` on `n=50` corresponds to ~2.7 dev examples and the min–max ranges meet at `90.0%`, we classify `r=32` as **promising on dev** rather than conclusively superior without a separate held-out evaluation.
+- **Targeted Hard Slice + Volume (`abl_no_target200`):** Removing the 200 hard examples dropped 3-seed mean dev accuracy from **87.3% to 71.3%** (`-16.0 pts`, non-overlapping ranges). Note that this comparison varies both targeted slice composition and dataset size (`922` vs. `722` rows), prompt ID-leak scrubbing was not ablated separately, and dev accuracy benefits from designing those 200 rows after auditing `v1` dev failures (which explains the gap between `87.3%` dev mean and `82.7%` strict test accuracy).
+- **Data Scaling (`abl_data_25pct` → `50pct` → `100pct`):** Mean dev accuracy scaled monotonically from **59.3% (`230` rows) → 78.7% (`460` rows) → 87.3% (`922` rows)** with low cross-seed variance (`±1–2 pts`). Because `num_train_epochs=3` was held constant, smaller subsets also ran proportionally fewer optimizer steps (`87` and `174` vs. `348`), confounding data volume with step budget.
+- **LoRA Rank Capacity (`r=8` vs. `r=16` vs. `r=32`):** `r=8` (`1.90M` params) retained **86.0%** (`-1.3 pts`), while `r=32` (`7.59M` params) reached **92.7%** (`90.0%–94.0%`). Because `+5.3 pts` on `n=50` corresponds to ~2.7 dev examples and the min–max ranges meet at `90.0%`, we classify `r=32` as **promising on dev** rather than conclusively superior without a separate held-out evaluation.
 
 ### 2. Test-Set Isolation Policy (Why `v2` Remains Locked)
 - **Decision:** Keep `v2` (`r=16`) as our official reported test model (`82.7%` strict / `86.4%` functional on `data/test.jsonl`) and do not overwrite test results with `abl_rank_32` post-hoc.
 - **Rationale:** Selecting test models after observing Stage 5 ablation scores on `dev.jsonl` introduces dev-to-test selection bias. `v2` stands as our clean, single-evaluation benchmark, while `r=32` is documented as a promising candidate for future iterations.
+
+---
+
+## Stage 6: GGUF Quantization, Runtime Guardrails & Local M2 Deployment
+
+### 1. Quantization Selection (`Q8_0` vs. `F16` and `Q4_K_M`)
+- **Decision:** Merge `adapter_v2` into 16-bit weights and export to **`Q8_0` GGUF (`~290 MB`)** rather than 4-bit (`Q4_K_M`) or unquantized `F16` (`517.7 MB`).
+- **Evidence & Rationale:** Compact 270M models have minimal parameter redundancy, making aggressive 4-bit quantization prone to corrupting exact Slack IDs and cron tokens. Verified on `data/dev.jsonl` (`n=50`) via `llama.cpp`, `Q8_0` achieved **90.0% (`45/50`)** (`100.0%` on both `lookup_first` and `confusing_pairs`)—showing zero quantization drop vs. the 16-bit `seed=42` reference (`88.0%`) while halving memory footprint and running at **141.4 tok/s** on Apple M2 Metal.
+
+### 2. Training–Inference Template & Stop-Token Parity
+- **Decision:** Serve `agenttune-v2` via Ollama `/api/generate` with `"raw": true`, rendering `adapter_v2/chat_template.jinja` directly via Jinja2, stripping the leading `<bos>` token (to prevent double-BOS shifting), and adding `<end_function_call>` alongside `<end_of_turn>` and `<eos>` as explicit stop tokens in `Modelfile`.
+- **Impact:** Bypassing Ollama's generic chat-tool wrapper preserved exact `<start_function_declaration>` / `<escape>` delimiter parity, while stopping on `<end_function_call>` eliminated post-call generation loops and reduced local single-call latency from `1131.4 ms` (`160` tokens) to **`50.7 ms`** (`8` tokens).
+
+### 3. Hybrid SLM-First Routing + 5 Deterministic Runtime Guardrails (`Mini_Clawdbot/local_router.py`)
+- **Decision:** Deploy `AgentTune v2` as a local first-step router in `Mini_Clawdbot` guarded by 5 deterministic `<1 ms` checks before executing any tool locally:
+1. **Tool Whitelist:** Rejects any tool name outside the 11 schemas in `data/tools.json`.
+2. **JSONSchema Validation:** Rejects hallucinated keys, missing required parameters, or type/enum mismatches.
+3. **Domain Syntax Checks:** Validates ISO-8601 `run_at_iso` timestamps and 5-field `cron_expr` strings.
+4. **Live Entity Grounding:** Verifies `channel_id` against a 5-minute TTL-cached Slack workspace channel list (`0 ms` per-turn overhead) and `job_id` against active scheduled jobs.
+5. **Delimiter & Single-Turn Integrity:** Rejects truncated or multi-call outputs, executes valid single-step calls locally (`$0` API cost), replies directly on `tool: null` clarifications, and escalates multi-step `#channel` lookups or any guardrail failure to the Groq cloud agent.
+
+### 4. Artifact Distribution Policy (`.gitignore` + External Binary Hosting)
+- **Decision:** Exclude `artifacts/*.gguf` (`~290 MB`) from Git commits via `.gitignore` (avoiding GitHub's 100 MB file limit) while version-controlling `adapter_v2/`, `Modelfile`, `data/tools.json`, and `results/quant_eval_summary.json`, hosting the prebuilt `.gguf` binary separately via GitHub Releases / Hugging Face Hub for one-command reproduction.
