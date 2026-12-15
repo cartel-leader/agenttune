@@ -1,0 +1,13 @@
+{
+  "run_name": "v2_baseline",
+  "data_file": "data/train_v2.jsonl",
+  "fraction": 1.0,
+  "train_rows": 922,
+  "rank": 16,
+  "lora_alpha": 32,
+  "lr": 0.0002,
+  "epochs": 3,
+  "seed": 42,
+  "train_time_sec": 2948.6,
+  "dev_overall": "43/50 (86.0%)"
+}

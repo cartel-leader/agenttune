@@ -1,0 +1,13 @@
+{
+  "run_name": "abl_no_target200",
+  "data_file": "data/train.jsonl",
+  "fraction": 1.0,
+  "train_rows": 722,
+  "rank": 16,
+  "lora_alpha": 32,
+  "lr": 0.0002,
+  "epochs": 3,
+  "seed": 102,
+  "train_time_sec": 2313.7,
+  "dev_overall": "35/50 (70.0%)"
+}

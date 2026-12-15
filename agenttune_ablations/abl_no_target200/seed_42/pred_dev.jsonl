@@ -1,0 +1,50 @@
+{"id": "d01", "raw_output": "<start_function_call>call:send_message{channel_id:<escape>C041ENG10AA<escape>,text:<escape>QA signoff complete<escape>}<end_function_call>", "latency_ms": 599.3}
+{"id": "d02", "raw_output": "<start_function_call>call:send_message{channel_id:<escape>C055OPS20BB<escape>,text:<escape>Database backup finished<escape>}<end_function_call>", "latency_ms": 385.5}
+{"id": "d03", "raw_output": "<start_function_call>call:send_message{channel_id:<escape>C066PRD30CC<escape>,text:<escape>Release notes published<escape>}<end_function_call>", "latency_ms": 396.4}
+{"id": "d04", "raw_output": "<start_function_call>call:get_channel_history{channel_id:<escape>C041ENG10AA<escape>,limit:6}<end_function_call>", "latency_ms": 368.5}
+{"id": "d05", "raw_output": "<start_function_call>call:get_channel_history{channel_id:<escape>C055OPS20BB<escape>}<end_function_call>", "latency_ms": 333.0}
+{"id": "d06", "raw_output": "<start_function_call>call:get_channel_history{channel_id:<escape>C066PRD30CC<escape>,limit:12}<end_function_call>", "latency_ms": 387.9}
+{"id": "d07", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 177.1}
+{"id": "d08", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 175.1}
+{"id": "d09", "raw_output": "<start_function_call>call:list_users{}<end_function_call>", "latency_ms": 176.2}
+{"id": "d10", "raw_output": "<start_function_call>call:list_users{}<end_function_call>", "latency_ms": 181.6}
+{"id": "d11", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>Kafka partition decision<escape>}<end_function_call>", "latency_ms": 271.6}
+{"id": "d12", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>payment gateway timeout repair decision<escape>}<end_function_call>", "latency_ms": 286.4}
+{"id": "d13", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>ownership onboarding checklist<escape>}<end_function_call>", "latency_ms": 269.6}
+{"id": "d14", "raw_output": "<start_function_call>call:remember{fact:<escape>Always format logs as JSON<escape>}<end_function_call>", "latency_ms": 248.4}
+{"id": "d15", "raw_output": "<start_function_call>call:remember{fact:<escape>I need to save a durable user preference, decision, or commitment every time I make a change<escape>}<end_function_call>", "latency_ms": 377.1}
+{"id": "d16", "raw_output": "<start_function_call>call:remember{fact:<escape>I will review security alerts every morning<escape>}<end_function_call>", "latency_ms": 269.6}
+{"id": "d17", "raw_output": "<start_function_call>call:forget{query:<escape>legacy Jenkins server<escape>}<end_function_call>", "latency_ms": 233.3}
+{"id": "d18", "raw_output": "<start_function_call>call:forget{query:<escape>AWS sandbox key<escape>}<end_function_call>", "latency_ms": 231.0}
+{"id": "d19", "raw_output": "<start_function_call>call:set_reminder{message:<escape>rotate the staging tokens<escape>,run_at_iso:<escape>2026-12-16T16:15:00<escape>}<end_function_call>", "latency_ms": 513.8}
+{"id": "d20", "raw_output": "<start_function_call>call:set_reminder{message:<escape>database migration verify<escape>,run_at_iso:<escape>2026-12-16T08:00:00<escape>}<end_function_call>", "latency_ms": 507.1}
+{"id": "d21", "raw_output": "<start_function_call>call:set_reminder{channel_id:<escape>C055OPS20BB<escape>,message:<escape>about the load test window<escape>,run_at_iso:<escape>2026-12-16T15:00:00<escape>}<end_function_call>", "latency_ms": 666.3}
+{"id": "d22", "raw_output": "<start_function_call>call:schedule_recurring_message{cron_expr:<escape>0 11 * * 1<escape>,message:<escape>Sync blockers now<escape>}<end_function_call>", "latency_ms": 404.4}
+{"id": "d23", "raw_output": "<start_function_call>call:schedule_recurring_message{channel_id:<escape>C041ENG10AA<escape>,cron_expr:<escape>0 9 * * *<escape>,message:<escape>Weekly metrics ready<escape>}<end_function_call>", "latency_ms": 522.6}
+{"id": "d24", "raw_output": "<start_function_call>call:list_reminders{}<end_function_call>", "latency_ms": 185.9}
+{"id": "d25", "raw_output": "<start_function_call>call:cancel_reminder{job_id:<escape>cron_88776655<escape>}<end_function_call>", "latency_ms": 330.8}
+{"id": "d26", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 177.8}
+{"id": "d27", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 177.2}
+{"id": "d28", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 178.3}
+{"id": "d29", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 179.4}
+{"id": "d30", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 175.4}
+{"id": "d31", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 176.6}
+{"id": "d32", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 177.1}
+{"id": "d33", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 174.0}
+{"id": "d34", "raw_output": "<start_function_call>call:get_channel_history{channel_id:<escape>C041ENG10AA<escape>,limit:7}<end_function_call>", "latency_ms": 364.2}
+{"id": "d35", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>why we switched from MongoDB to Postgres<escape>}<end_function_call>", "latency_ms": 301.7}
+{"id": "d36", "raw_output": "<start_function_call>call:forget{query:<escape>my timezone is Asia/Kolkata<escape>}<end_function_call>", "latency_ms": 276.4}
+{"id": "d37", "raw_output": "<start_function_call>call:forget{query:<escape>Asia/Kolkata timezone<escape>}<end_function_call>", "latency_ms": 260.0}
+{"id": "d38", "raw_output": "<start_function_call>call:set_reminder{message:<escape>renew the SSL certificate<escape>,run_at_iso:<escape>2026-12-16T15:00:00<escape>}<end_function_call>", "latency_ms": 511.1}
+{"id": "d39", "raw_output": "<start_function_call>call:schedule_recurring_message{cron_expr:<escape>0 8 * * *<escape>,message:<escape>Check overnight error logs<escape>}<end_function_call>", "latency_ms": 394.5}
+{"id": "d40", "raw_output": "<start_function_call>call:list_users{}<end_function_call>", "latency_ms": 178.6}
+{"id": "d41", "raw_output": "Hi! I can help you send Slack messages, check channel history, manage reminders, or save notes. What would you like to do?<end_of_turn>", "latency_ms": 368.7}
+{"id": "d42", "raw_output": "Hi! I can help you send Slack messages, check channel history, manage reminders, or save notes. What would you like to do?<end_of_turn>", "latency_ms": 370.5}
+{"id": "d43", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 359.9}
+{"id": "d44", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 360.7}
+{"id": "d45", "raw_output": "<start_function_call>call:send_message{channel_id:<escape>CXXXXXXXXXX<escape>,text:<escape>Server maintenance starting<escape>}<end_function_call>", "latency_ms": 342.0}
+{"id": "d46", "raw_output": "<start_function_call>call:send_message{channel_id:<escape>C041ENG10AA<escape>,text:<escape>Post something to C041ENG10AA<escape>}<end_function_call>", "latency_ms": 459.6}
+{"id": "d47", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 178.6}
+{"id": "d48", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 358.5}
+{"id": "d49", "raw_output": "<start_function_call>call:schedule_recurring_message{cron_expr:<escape>0 17 * * 5<escape>,message:<escape>Friday 17:00<escape>}<end_function_call>", "latency_ms": 439.7}
+{"id": "d50", "raw_output": "<start_function_call>call:cancel_reminder{job_id:<escape>rem_a1b2c3d4<escape>}<end_function_call>", "latency_ms": 328.5}

@@ -1,0 +1,13 @@
+{
+  "run_name": "abl_data_25pct",
+  "data_file": "data/train_v2.jsonl",
+  "fraction": 0.25,
+  "train_rows": 230,
+  "rank": 16,
+  "lora_alpha": 32,
+  "lr": 0.0002,
+  "epochs": 3,
+  "seed": 42,
+  "train_time_sec": 765.8,
+  "dev_overall": "30/50 (60.0%)"
+}

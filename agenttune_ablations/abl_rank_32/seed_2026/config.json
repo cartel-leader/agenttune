@@ -1,0 +1,13 @@
+{
+  "run_name": "abl_rank_32",
+  "data_file": "data/train_v2.jsonl",
+  "fraction": 1.0,
+  "train_rows": 922,
+  "rank": 32,
+  "lora_alpha": 64,
+  "lr": 0.0002,
+  "epochs": 3,
+  "seed": 2026,
+  "train_time_sec": 2806.8,
+  "dev_overall": "47/50 (94.0%)"
+}

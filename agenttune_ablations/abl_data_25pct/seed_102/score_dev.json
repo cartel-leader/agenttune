@@ -1,0 +1,116 @@
+{
+  "overall": "29/50 (58.0%)",
+  "by_category": {
+    "direct_tool": "13/25 (52.0%)",
+    "lookup_first": "6/8 (75.0%)",
+    "confusing_pairs": "5/7 (71.4%)",
+    "no_tool_ambiguous": "5/10 (50.0%)"
+  },
+  "failures": [
+    {
+      "id": "d09",
+      "category": "direct_tool",
+      "reason": "tool_mismatch: expected 'list_users', got 'list_channels'"
+    },
+    {
+      "id": "d11",
+      "category": "direct_tool",
+      "reason": "tool_mismatch: expected 'search_knowledge_base', got 'list_channels'"
+    },
+    {
+      "id": "d12",
+      "category": "direct_tool",
+      "reason": "tool_mismatch: expected 'search_knowledge_base', got 'get_channel_history'"
+    },
+    {
+      "id": "d13",
+      "category": "direct_tool",
+      "reason": "tool_mismatch: expected 'search_knowledge_base', got 'list_channels'"
+    },
+    {
+      "id": "d14",
+      "category": "direct_tool",
+      "reason": "Key mismatch: got ['fact'], expected ['category', 'fact']"
+    },
+    {
+      "id": "d15",
+      "category": "direct_tool",
+      "reason": "Key mismatch: got ['fact'], expected ['category', 'fact']"
+    },
+    {
+      "id": "d16",
+      "category": "direct_tool",
+      "reason": "Key mismatch: got ['fact'], expected ['category', 'fact']"
+    },
+    {
+      "id": "d19",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-15T15:15:00', expected '2026-12-15T16:15:00'"
+    },
+    {
+      "id": "d20",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-15T11:30:00', expected '2026-12-16T08:00:00'"
+    },
+    {
+      "id": "d21",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-15T10:00:00', expected '2026-12-15T13:00:00'"
+    },
+    {
+      "id": "d22",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'cron_expr': got '30 11 * * 1', expected '0 11 * * 2,4'"
+    },
+    {
+      "id": "d23",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'cron_expr': got '30 24 * * 7', expected '0 21 * * 0'"
+    },
+    {
+      "id": "d26",
+      "category": "lookup_first",
+      "reason": "tool_mismatch: expected 'list_channels', got 'send_message'"
+    },
+    {
+      "id": "d28",
+      "category": "lookup_first",
+      "reason": "tool_mismatch: expected 'list_channels', got 'get_channel_history'"
+    },
+    {
+      "id": "d39",
+      "category": "confusing_pairs",
+      "reason": "tool_mismatch: expected 'schedule_recurring_message', got 'send_message'"
+    },
+    {
+      "id": "d40",
+      "category": "confusing_pairs",
+      "reason": "tool_mismatch: expected 'list_users', got 'list_channels'"
+    },
+    {
+      "id": "d41",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'search_knowledge_base'"
+    },
+    {
+      "id": "d45",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'send_message'"
+    },
+    {
+      "id": "d46",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'send_message'"
+    },
+    {
+      "id": "d47",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'get_channel_history'"
+    },
+    {
+      "id": "d50",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'forget'"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "overall": "47/50 (94.0%)",
+  "by_category": {
+    "direct_tool": "23/25 (92.0%)",
+    "lookup_first": "8/8 (100.0%)",
+    "confusing_pairs": "6/7 (85.7%)",
+    "no_tool_ambiguous": "10/10 (100.0%)"
+  },
+  "failures": [
+    {
+      "id": "d15",
+      "category": "direct_tool",
+      "reason": "Key mismatch: got ['fact'], expected ['category', 'fact']"
+    },
+    {
+      "id": "d21",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-16T11:00:00', expected '2026-12-15T13:00:00'"
+    },
+    {
+      "id": "d39",
+      "category": "confusing_pairs",
+      "reason": "tool_mismatch: expected 'schedule_recurring_message', got 'send_message'"
+    }
+  ]
+}

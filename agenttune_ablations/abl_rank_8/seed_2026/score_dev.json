@@ -1,0 +1,51 @@
+{
+  "overall": "42/50 (84.0%)",
+  "by_category": {
+    "direct_tool": "21/25 (84.0%)",
+    "lookup_first": "8/8 (100.0%)",
+    "confusing_pairs": "6/7 (85.7%)",
+    "no_tool_ambiguous": "7/10 (70.0%)"
+  },
+  "failures": [
+    {
+      "id": "d15",
+      "category": "direct_tool",
+      "reason": "Key mismatch: got ['fact'], expected ['category', 'fact']"
+    },
+    {
+      "id": "d19",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-16T16:15:00', expected '2026-12-15T16:15:00'"
+    },
+    {
+      "id": "d21",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-16T11:00:00', expected '2026-12-15T13:00:00'"
+    },
+    {
+      "id": "d22",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'cron_expr': got '0 11 * * 2', expected '0 11 * * 2,4'"
+    },
+    {
+      "id": "d39",
+      "category": "confusing_pairs",
+      "reason": "tool_mismatch: expected 'schedule_recurring_message', got 'send_message'"
+    },
+    {
+      "id": "d47",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'list_channels'"
+    },
+    {
+      "id": "d49",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'schedule_recurring_message'"
+    },
+    {
+      "id": "d50",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'forget'"
+    }
+  ]
+}

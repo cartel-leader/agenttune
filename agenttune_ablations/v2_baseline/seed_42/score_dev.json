@@ -1,0 +1,46 @@
+{
+  "overall": "43/50 (86.0%)",
+  "by_category": {
+    "direct_tool": "20/25 (80.0%)",
+    "lookup_first": "8/8 (100.0%)",
+    "confusing_pairs": "7/7 (100.0%)",
+    "no_tool_ambiguous": "8/10 (80.0%)"
+  },
+  "failures": [
+    {
+      "id": "d15",
+      "category": "direct_tool",
+      "reason": "Text mismatch on 'fact' (F1=0.35): got 'Yaad rakhna ki humne PostgreSQL 16 use karne ka decision liya hai', expected 'Decided to use PostgreSQL 16'"
+    },
+    {
+      "id": "d19",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-16T16:15:00', expected '2026-12-15T16:15:00'"
+    },
+    {
+      "id": "d20",
+      "category": "direct_tool",
+      "reason": "tool_mismatch: expected 'set_reminder', got None"
+    },
+    {
+      "id": "d21",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-16T11:00:00', expected '2026-12-15T13:00:00'"
+    },
+    {
+      "id": "d22",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'cron_expr': got '0 11 * * 2', expected '0 11 * * 2,4'"
+    },
+    {
+      "id": "d41",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'search_knowledge_base'"
+    },
+    {
+      "id": "d50",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'forget'"
+    }
+  ]
+}

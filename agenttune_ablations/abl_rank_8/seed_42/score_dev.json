@@ -1,0 +1,46 @@
+{
+  "overall": "43/50 (86.0%)",
+  "by_category": {
+    "direct_tool": "21/25 (84.0%)",
+    "lookup_first": "8/8 (100.0%)",
+    "confusing_pairs": "6/7 (85.7%)",
+    "no_tool_ambiguous": "8/10 (80.0%)"
+  },
+  "failures": [
+    {
+      "id": "d15",
+      "category": "direct_tool",
+      "reason": "Text mismatch on 'fact' (F1=0.55): got 'PostgreSQL 16 use karne ka decision', expected 'Decided to use PostgreSQL 16'"
+    },
+    {
+      "id": "d19",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-16T16:15:00', expected '2026-12-15T16:15:00'"
+    },
+    {
+      "id": "d21",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-16T11:00:00', expected '2026-12-15T13:00:00'"
+    },
+    {
+      "id": "d22",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'cron_expr': got '0 11 * * 2', expected '0 11 * * 2,4'"
+    },
+    {
+      "id": "d40",
+      "category": "confusing_pairs",
+      "reason": "tool_mismatch: expected 'list_users', got 'list_channels'"
+    },
+    {
+      "id": "d47",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'list_channels'"
+    },
+    {
+      "id": "d50",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'cancel_reminder'"
+    }
+  ]
+}
