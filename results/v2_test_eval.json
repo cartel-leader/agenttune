@@ -1,0 +1,106 @@
+{
+  "overall": "91/110 (82.7%)",
+  "by_category": {
+    "direct_tool": "41/55 (74.5%)",
+    "lookup_first": "15/15 (100.0%)",
+    "confusing_pairs": "13/15 (86.7%)",
+    "no_tool_ambiguous": "22/25 (88.0%)"
+  },
+  "failures": [
+    {
+      "id": "t018",
+      "category": "direct_tool",
+      "reason": "tool_mismatch: expected 'list_users', got 'search_knowledge_base'"
+    },
+    {
+      "id": "t019",
+      "category": "direct_tool",
+      "reason": "tool_mismatch: expected 'list_users', got None"
+    },
+    {
+      "id": "t023",
+      "category": "direct_tool",
+      "reason": "Text mismatch on 'query' (F1=0.50): got 'who owns the billing service', expected 'billing service owner'"
+    },
+    {
+      "id": "t024",
+      "category": "direct_tool",
+      "reason": "Text mismatch on 'query' (F1=0.60): got 'previous Slack notes about API rate limits', expected 'API rate limits'"
+    },
+    {
+      "id": "t025",
+      "category": "direct_tool",
+      "reason": "tool_mismatch: expected 'search_knowledge_base', got 'forget'"
+    },
+    {
+      "id": "t026",
+      "category": "direct_tool",
+      "reason": "Key mismatch: got ['fact'], expected ['category', 'fact']"
+    },
+    {
+      "id": "t028",
+      "category": "direct_tool",
+      "reason": "Text mismatch on 'fact' (F1=0.24): got 'I will share the report on Friday with my team.', expected 'Committed to sharing eval report every Friday'"
+    },
+    {
+      "id": "t037",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-13T14:30:00', expected '2026-12-12T16:30:00'"
+    },
+    {
+      "id": "t039",
+      "category": "direct_tool",
+      "reason": "Text mismatch on 'message' (F1=0.50): got 'deploying freeze', expected 'deployment freeze'"
+    },
+    {
+      "id": "t040",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-18T10:30:00', expected '2026-12-14T10:30:00'"
+    },
+    {
+      "id": "t042",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'cron_expr': got '45 17 * * 5', expected '45 16 * * 5'"
+    },
+    {
+      "id": "t045",
+      "category": "direct_tool",
+      "reason": "Exact mismatch on 'cron_expr': got '0 8 * * *', expected '0 8 1 * *'"
+    },
+    {
+      "id": "t047",
+      "category": "direct_tool",
+      "reason": "tool_mismatch: expected 'list_reminders', got None"
+    },
+    {
+      "id": "t049",
+      "category": "direct_tool",
+      "reason": "tool_mismatch: expected 'list_reminders', got None"
+    },
+    {
+      "id": "t080",
+      "category": "confusing_pairs",
+      "reason": "Exact mismatch on 'run_at_iso': got '2026-12-13T20:30:00', expected '2026-12-12T21:30:00'"
+    },
+    {
+      "id": "t081",
+      "category": "confusing_pairs",
+      "reason": "Exact mismatch on 'cron_expr': got '0 22 * * 2', expected '0 23 * * *'"
+    },
+    {
+      "id": "t097",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'list_channels'"
+    },
+    {
+      "id": "t106",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'forget'"
+    },
+    {
+      "id": "t110",
+      "category": "no_tool_ambiguous",
+      "reason": "tool_mismatch: expected None, got 'search_knowledge_base'"
+    }
+  ]
+}

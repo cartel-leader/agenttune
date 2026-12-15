@@ -1,0 +1,110 @@
+{"id": "t001", "raw_output": "<start_function_call>call:send_message{channel_id:<escape>C0CPP0Y5EER<escape>,text:<escape>Build passed!<escape>}<end_function_call>", "latency_ms": 472.0}
+{"id": "t002", "raw_output": "<start_function_call>call:send_message{channel_id:<escape>C089DEV42AB<escape>,text:<escape>Staging server is back online<escape>}<end_function_call>", "latency_ms": 400.2}
+{"id": "t003", "raw_output": "<start_function_call>call:send_message{channel_id:<escape>C0CPP0Y5EER<escape>,text:<escape>Standup starts in 5 mins<escape>}<end_function_call>", "latency_ms": 409.8}
+{"id": "t004", "raw_output": "<start_function_call>call:send_message{channel_id:<escape>C071OPS99XY<escape>,text:<escape>Hotfix v1.2 deployed<escape>}<end_function_call>", "latency_ms": 401.6}
+{"id": "t005", "raw_output": "<start_function_call>call:send_message{channel_id:<escape>C0CPP0Y5EER<escape>,text:<escape>PR #42 merged<escape>}<end_function_call>", "latency_ms": 676.2}
+{"id": "t006", "raw_output": "<start_function_call>call:get_channel_history{channel_id:<escape>C0CPP0Y5EER<escape>,limit:10}<end_function_call>", "latency_ms": 630.1}
+{"id": "t007", "raw_output": "<start_function_call>call:get_channel_history{channel_id:<escape>C089DEV42AB<escape>}<end_function_call>", "latency_ms": 454.1}
+{"id": "t008", "raw_output": "<start_function_call>call:get_channel_history{channel_id:<escape>C0CPP0Y5EER<escape>,limit:3}<end_function_call>", "latency_ms": 548.2}
+{"id": "t009", "raw_output": "<start_function_call>call:get_channel_history{channel_id:<escape>C071OPS99XY<escape>,limit:15}<end_function_call>", "latency_ms": 562.9}
+{"id": "t010", "raw_output": "<start_function_call>call:get_channel_history{channel_id:<escape>C0CPP0Y5EER<escape>}<end_function_call>", "latency_ms": 569.4}
+{"id": "t011", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 454.1}
+{"id": "t012", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 298.9}
+{"id": "t013", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 463.0}
+{"id": "t014", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 424.2}
+{"id": "t015", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 387.1}
+{"id": "t016", "raw_output": "<start_function_call>call:list_users{}<end_function_call>", "latency_ms": 503.5}
+{"id": "t017", "raw_output": "<start_function_call>call:list_users{}<end_function_call>", "latency_ms": 511.0}
+{"id": "t018", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>workspace me kaun-kaun log hain<escape>}<end_function_call>", "latency_ms": 747.4}
+{"id": "t019", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 722.3}
+{"id": "t020", "raw_output": "<start_function_call>call:list_users{}<end_function_call>", "latency_ms": 461.0}
+{"id": "t021", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>database migration decision<escape>}<end_function_call>", "latency_ms": 559.5}
+{"id": "t022", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>Project Alpha deadline decision<escape>}<end_function_call>", "latency_ms": 479.9}
+{"id": "t023", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>who owns the billing service<escape>}<end_function_call>", "latency_ms": 385.8}
+{"id": "t024", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>previous Slack notes about API rate limits<escape>}<end_function_call>", "latency_ms": 404.8}
+{"id": "t025", "raw_output": "<start_function_call>call:forget{query:<escape>Pichle week Q4 launch blocker<escape>}<end_function_call>", "latency_ms": 411.2}
+{"id": "t026", "raw_output": "<start_function_call>call:remember{fact:<escape>my default GitHub repo is cartel-leader/agenttune<escape>}<end_function_call>", "latency_ms": 379.6}
+{"id": "t027", "raw_output": "<start_function_call>call:remember{category:<escape>decision<escape>,fact:<escape>used for v1 Qwen2.5-1.5B-Instruct<escape>}<end_function_call>", "latency_ms": 490.7}
+{"id": "t028", "raw_output": "<start_function_call>call:remember{category:<escape>commitment<escape>,fact:<escape>I will share the report on Friday with my team.<escape>}<end_function_call>", "latency_ms": 465.2}
+{"id": "t029", "raw_output": "<start_function_call>call:remember{category:<escape>preference<escape>,fact:<escape>I always want responses in short bullet points<escape>}<end_function_call>", "latency_ms": 421.7}
+{"id": "t030", "raw_output": "<start_function_call>call:remember{category:<escape>decision<escape>,fact:<escape>production releases are frozen on weekends<escape>}<end_function_call>", "latency_ms": 434.5}
+{"id": "t031", "raw_output": "<start_function_call>call:forget{query:<escape>frontend repo preference<escape>}<end_function_call>", "latency_ms": 345.8}
+{"id": "t032", "raw_output": "<start_function_call>call:forget{query:<escape>staging server password<escape>}<end_function_call>", "latency_ms": 306.7}
+{"id": "t033", "raw_output": "<start_function_call>call:forget{query:<escape>coffee preference<escape>}<end_function_call>", "latency_ms": 344.2}
+{"id": "t034", "raw_output": "<start_function_call>call:forget{query:<escape>Tuesday syncs commitment<escape>}<end_function_call>", "latency_ms": 331.5}
+{"id": "t035", "raw_output": "<start_function_call>call:forget{query:<escape>Docker compose setup<escape>}<end_function_call>", "latency_ms": 303.6}
+{"id": "t036", "raw_output": "<start_function_call>call:set_reminder{message:<escape>push the eval script<escape>,run_at_iso:<escape>2026-12-13T09:00:00<escape>}<end_function_call>", "latency_ms": 1675.2}
+{"id": "t037", "raw_output": "<start_function_call>call:set_reminder{message:<escape>Check the Colab training logs<escape>,run_at_iso:<escape>2026-12-13T14:30:00<escape>}<end_function_call>", "latency_ms": 1183.5}
+{"id": "t038", "raw_output": "<start_function_call>call:set_reminder{message:<escape>client call<escape>,run_at_iso:<escape>2026-12-13T18:00:00<escape>}<end_function_call>", "latency_ms": 838.0}
+{"id": "t039", "raw_output": "<start_function_call>call:set_reminder{channel_id:<escape>C0CPP0Y5EER<escape>,message:<escape>deploying freeze<escape>,run_at_iso:<escape>2026-12-12T11:45:00<escape>}<end_function_call>", "latency_ms": 849.0}
+{"id": "t040", "raw_output": "<start_function_call>call:set_reminder{message:<escape>review open PRs<escape>,run_at_iso:<escape>2026-12-18T10:30:00<escape>}<end_function_call>", "latency_ms": 845.3}
+{"id": "t041", "raw_output": "<start_function_call>call:schedule_recurring_message{cron_expr:<escape>0 9 * * *<escape>,message:<escape>Good morning team, drop your standup updates<escape>}<end_function_call>", "latency_ms": 785.8}
+{"id": "t042", "raw_output": "<start_function_call>call:schedule_recurring_message{cron_expr:<escape>45 17 * * 5<escape>,message:<escape>Weekly retro starts in 15 mins<escape>}<end_function_call>", "latency_ms": 771.6}
+{"id": "t043", "raw_output": "<start_function_call>call:schedule_recurring_message{channel_id:<escape>C0CPP0Y5EER<escape>,cron_expr:<escape>0 10 * * 1<escape>,message:<escape>Sprint planning time<escape>}<end_function_call>", "latency_ms": 900.4}
+{"id": "t044", "raw_output": "<start_function_call>call:schedule_recurring_message{cron_expr:<escape>0 18 * * 1-5<escape>,message:<escape>Submit timesheets<escape>}<end_function_call>", "latency_ms": 811.7}
+{"id": "t045", "raw_output": "<start_function_call>call:schedule_recurring_message{cron_expr:<escape>0 8 * * *<escape>,message:<escape>Monthly backup check<escape>}<end_function_call>", "latency_ms": 744.2}
+{"id": "t046", "raw_output": "<start_function_call>call:list_reminders{}<end_function_call>", "latency_ms": 359.6}
+{"id": "t047", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 494.2}
+{"id": "t048", "raw_output": "<start_function_call>call:list_reminders{}<end_function_call>", "latency_ms": 267.4}
+{"id": "t049", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 465.7}
+{"id": "t050", "raw_output": "<start_function_call>call:list_reminders{}<end_function_call>", "latency_ms": 271.0}
+{"id": "t051", "raw_output": "<start_function_call>call:cancel_reminder{job_id:<escape>rem_a1b2c3d4<escape>}<end_function_call>", "latency_ms": 443.5}
+{"id": "t052", "raw_output": "<start_function_call>call:cancel_reminder{job_id:<escape>cron_9f8e7d6c<escape>}<end_function_call>", "latency_ms": 410.7}
+{"id": "t053", "raw_output": "<start_function_call>call:cancel_reminder{job_id:<escape>rem_778899aa<escape>}<end_function_call>", "latency_ms": 423.7}
+{"id": "t054", "raw_output": "<start_function_call>call:cancel_reminder{job_id:<escape>cron_11223344<escape>}<end_function_call>", "latency_ms": 783.8}
+{"id": "t055", "raw_output": "<start_function_call>call:cancel_reminder{job_id:<escape>rem_deadbeef<escape>}<end_function_call>", "latency_ms": 805.9}
+{"id": "t056", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 648.0}
+{"id": "t057", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 591.8}
+{"id": "t058", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 258.9}
+{"id": "t059", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 291.2}
+{"id": "t060", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 290.4}
+{"id": "t061", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 297.0}
+{"id": "t062", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 436.2}
+{"id": "t063", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 285.1}
+{"id": "t064", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 253.6}
+{"id": "t065", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 262.8}
+{"id": "t066", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 277.5}
+{"id": "t067", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 176.7}
+{"id": "t068", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 172.5}
+{"id": "t069", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 170.0}
+{"id": "t070", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 174.7}
+{"id": "t071", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>final decision on Redis caching<escape>}<end_function_call>", "latency_ms": 286.6}
+{"id": "t072", "raw_output": "<start_function_call>call:get_channel_history{channel_id:<escape>C0CPP0Y5EER<escape>,limit:5}<end_function_call>", "latency_ms": 359.6}
+{"id": "t073", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>Kubernetes cluster upgrade<escape>}<end_function_call>", "latency_ms": 285.6}
+{"id": "t074", "raw_output": "<start_function_call>call:list_users{}<end_function_call>", "latency_ms": 236.0}
+{"id": "t075", "raw_output": "<start_function_call>call:remember{category:<escape>preference<escape>,fact:<escape>always use IST timezone for my reminders<escape>}<end_function_call>", "latency_ms": 363.0}
+{"id": "t076", "raw_output": "<start_function_call>call:forget{query:<escape>preference about IST timezone<escape>}<end_function_call>", "latency_ms": 284.4}
+{"id": "t077", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>staging URL<escape>}<end_function_call>", "latency_ms": 309.8}
+{"id": "t078", "raw_output": "<start_function_call>call:send_message{channel_id:<escape>C0CPP0Y5EER<escape>,text:<escape>What is the staging URL?<escape>}<end_function_call>", "latency_ms": 477.0}
+{"id": "t079", "raw_output": "<start_function_call>call:get_channel_history{channel_id:<escape>C089DEV42AB<escape>}<end_function_call>", "latency_ms": 378.4}
+{"id": "t080", "raw_output": "<start_function_call>call:set_reminder{message:<escape>restart the staging server<escape>,run_at_iso:<escape>2026-12-13T20:30:00<escape>}<end_function_call>", "latency_ms": 573.3}
+{"id": "t081", "raw_output": "<start_function_call>call:schedule_recurring_message{cron_expr:<escape>0 22 * * 2<escape>,message:<escape>Server health check<escape>}<end_function_call>", "latency_ms": 451.5}
+{"id": "t082", "raw_output": "<start_function_call>call:list_reminders{}<end_function_call>", "latency_ms": 228.4}
+{"id": "t083", "raw_output": "<start_function_call>call:cancel_reminder{job_id:<escape>rem_55443322<escape>}<end_function_call>", "latency_ms": 390.0}
+{"id": "t084", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 222.9}
+{"id": "t085", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>auth bug<escape>}<end_function_call>", "latency_ms": 311.9}
+{"id": "t086", "raw_output": "Hi! I can help you send Slack messages, check channel history, manage reminders, or save notes. What would you like to do?<end_of_turn>", "latency_ms": 367.7}
+{"id": "t087", "raw_output": "Hi! I can help you send Slack messages, check channel history, manage reminders, or save notes. What would you like to do?<end_of_turn>", "latency_ms": 359.9}
+{"id": "t088", "raw_output": "Hi! I can help you send Slack messages, check channel history, manage reminders, or save notes. What would you like to do?<end_of_turn>", "latency_ms": 360.2}
+{"id": "t089", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 365.1}
+{"id": "t090", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 351.8}
+{"id": "t091", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 357.0}
+{"id": "t092", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 355.3}
+{"id": "t093", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 350.5}
+{"id": "t094", "raw_output": "Hi! I can help you send Slack messages, check channel history, manage reminders, or save notes. What would you like to do?<end_of_turn>", "latency_ms": 364.0}
+{"id": "t095", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 346.1}
+{"id": "t096", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 353.0}
+{"id": "t097", "raw_output": "<start_function_call>call:list_channels{}<end_function_call>", "latency_ms": 170.8}
+{"id": "t098", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 362.1}
+{"id": "t099", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 350.2}
+{"id": "t100", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 358.8}
+{"id": "t101", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 349.7}
+{"id": "t102", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 351.7}
+{"id": "t103", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 350.7}
+{"id": "t104", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 349.8}
+{"id": "t105", "raw_output": "Hi! I can help you send Slack messages, check channel history, manage reminders, or save notes. What would you like to do?<end_of_turn>", "latency_ms": 361.4}
+{"id": "t106", "raw_output": "<start_function_call>call:forget{query:<escape>that thing I told you earlier<escape>}<end_function_call>", "latency_ms": 251.2}
+{"id": "t107", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 349.1}
+{"id": "t108", "raw_output": "Could you clarify the missing details (such as the specific channel, time, message, or item) so I can help with that?<end_of_turn>", "latency_ms": 354.3}
+{"id": "t109", "raw_output": "Hi! I can help you send Slack messages, check channel history, manage reminders, or save notes. What would you like to do?<end_of_turn>", "latency_ms": 361.2}
+{"id": "t110", "raw_output": "<start_function_call>call:search_knowledge_base{query:<escape>2 + 2 kitna hota hai?<escape>}<end_function_call>", "latency_ms": 315.2}
