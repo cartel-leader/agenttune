@@ -1,4 +1,7 @@
 .env
 __pycache__/
 *.pyc
-.DS_Storeartifacts/*.gguf
+*.pyo
+*.pyd
+.DS_Store
+artifacts/*.gguf
