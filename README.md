@@ -1,6 +1,3 @@
-cd ~/aiml_projects/agenttune
-
-cat << 'EOF' > README.md
 # AgentTune
 
 **Fine-Tuning Small Language Models (`FunctionGemma-270M`) for Production Slack Tool-Calling**
@@ -17,13 +14,13 @@ Production Slack assistants like [`Mini_Clawdbot`](https://github.com/cartel-lea
 
 Evaluated **once** on `data/test.jsonl` (`110` stratified examples across 4 routing behaviors) after locking all prompts, training data, and hyperparameters on `data/dev.jsonl`:
 
-| Model | Params | Overall Accuracy | `direct_tool` (55) | `lookup_first` (15) | `confusing_pairs` (15) | `no_tool_ambiguous` (25) | Median Latency |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Base `functiongemma-270m-it`** (zero-shot) | 270M | **42/110 (38.2%)** | 19/55 (34.5%) | 3/15 (20.0%) | 4/15 (26.7%) | 16/25 (64.0%) | 4816.6 ms (T4) |
-| **AgentTune `v2` (`r=16`)**\* | 270M (`3.80M` LoRA) | **91/110 (82.7%)** | — | — | — | — | **50.7 ms** (M2 `Q8_0`) |
-| **Cloud Teacher (`openai/gpt-oss-120b`)** | ~120B | **105/110 (95.5%)** | 52/55 (94.5%) | 15/15 (100.0%) | 14/15 (93.3%) | 24/25 (96.0%) | 1351.4 ms (Groq) |
+| Model                                        |       Params        |  Overall Accuracy   | `direct_tool` (55) | `lookup_first` (15) | `confusing_pairs` (15) | `no_tool_ambiguous` (25) |     Median Latency      |
+| :------------------------------------------- | :-----------------: | :-----------------: | :----------------: | :-----------------: | :--------------------: | :----------------------: | :---------------------: |
+| **Base `functiongemma-270m-it`** (zero-shot) |        270M         | **42/110 (38.2%)**  |   19/55 (34.5%)    |    3/15 (20.0%)     |      4/15 (26.7%)      |      16/25 (64.0%)       |     4816.6 ms (T4)      |
+| **AgentTune `v2` (`r=16`)**\*                | 270M (`3.80M` LoRA) | **91/110 (82.7%)**  |         —          |          —          |           —            |            —             | **50.7 ms** (M2 `Q8_0`) |
+| **Cloud Teacher (`openai/gpt-oss-120b`)**    |        ~120B        | **105/110 (95.5%)** |   52/55 (94.5%)    |   15/15 (100.0%)    |     14/15 (93.3%)      |      24/25 (96.0%)       |    1351.4 ms (Groq)     |
 
-*\*In manual auditing of `v2` test predictions (`results/errors.md`), 4 of the 19 strict misses were semantically valid tool calls whose free-text arguments fell slightly below the `0.65` lexical token-F1 threshold (`95/110 = 86.4%` functional accuracy).*
+_\*In manual auditing of `v2` test predictions (`results/errors.md`), 4 of the 19 strict misses were semantically valid tool calls whose free-text arguments fell slightly below the `0.65` lexical token-F1 threshold (`95/110 = 86.4%` functional accuracy)._
 
 ---
 
@@ -31,30 +28,31 @@ Evaluated **once** on `data/test.jsonl` (`110` stratified examples across 4 rout
 
 ```text
 Slack User Message (English / Hinglish) + Current Timestamp
-                            │
-                            ▼
-        ┌───────────────────────────────────────┐
-        │   Local Ollama: agenttune-v2 (Q8_0)   │
-        │   ~290 MB | 50.7 ms on Apple M2 Metal │
-        └───────────────────┬───────────────────┘
-                            │
-                            ▼
-        ┌───────────────────────────────────────┐
-        │  5 Deterministic Runtime Guardrails   │
-        │  (<1 ms: schema, ISO/cron, Slack IDs) │
-        └───────────────────┬───────────────────┘
-                            │
-          ┌─────────────────┼─────────────────┐
-          ▼                 ▼                 ▼
-   Valid Single Tool   Clarification   Guardrail Fail /
-   Call Emitted        (tool = null)   Multi-Step Lookup
-          │                 │                 │
-          ▼                 ▼                 ▼
-   Execute Locally    Reply Directly   Automatic Fallback to
-   ($0 API Cost)      in Thread ($0)   Groq Cloud Agent
+│
+▼
+┌───────────────────────────────────────┐
+│ Local Ollama: agenttune-v2 (Q8_0) │
+│ ~290 MB | 50.7 ms on Apple M2 Metal │
+└───────────────────┬───────────────────┘
+│
+▼
+┌───────────────────────────────────────┐
+│ 5 Deterministic Runtime Guardrails │
+│ (<1 ms: schema, ISO/cron, Slack IDs) │
+└───────────────────┬───────────────────┘
+│
+┌─────────────────┼─────────────────┐
+▼ ▼ ▼
+Valid Single Tool Clarification Guardrail Fail /
+Call Emitted (tool = null) Multi-Step Lookup
+│ │ │
+▼ ▼ ▼
+Execute Locally Reply Directly Automatic Fallback to
+($0 API Cost) in Thread ($0) Groq Cloud Agent
 ```
 
 ### Supported Workspace Tools (11)
+
 - **Messaging & Channels (4):** `send_message`, `get_channel_history`, `list_channels`, `list_users`
 - **Knowledge & Long-Term Memory (3):** `search_knowledge_base`, `remember`, `forget`
 - **Scheduling & Reminders (4):** `set_reminder`, `schedule_recurring_message`, `list_reminders`, `cancel_reminder`
@@ -85,16 +83,17 @@ Before training any model, a **110-example frozen test set (`data/test.jsonl`)**
 
 To isolate key empirical trends, 6 configurations were trained across **3 fixed seeds (`42`, `102`, `2026`)** (`18` runs total) under identical hyperparameters (`3 epochs`, `batch_size=4`, `grad_accum=2`, `lr=2e-4`, cosine schedule, `max_seq_length=2048`, `float32` precision on Tesla T4):
 
-| Configuration | Dataset | Rows | LoRA Rank (`Trainable Params`) | Seed 42 | Seed 102 | Seed 2026 | Mean (Min–Max Range) | Δ vs. `v2_baseline` | Avg Train Time |
-| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`v2_baseline`** | `train_v2.jsonl` (100%) | 922 | `r=16` (`3.80M` / `1.40%`) | 86.0% | 90.0% | 86.0% | **87.3%** (`86.0%–90.0%`) | — | 48.9 min |
-| **`abl_no_target200`** | `train.jsonl` (100%) | 722 | `r=16` (`3.80M` / `1.40%`) | 72.0% | 70.0% | 72.0% | **71.3%** (`70.0%–72.0%`) | **-16.0 pts** | 38.5 min |
-| **`abl_data_25pct`** | `train_v2.jsonl` (25%) | 230 | `r=16` (`3.80M` / `1.40%`) | 60.0% | 58.0% | 60.0% | **59.3%** (`58.0%–60.0%`) | **-28.0 pts** | 12.8 min |
-| **`abl_data_50pct`** | `train_v2.jsonl` (50%) | 460 | `r=16` (`3.80M` / `1.40%`) | 76.0% | 80.0% | 80.0% | **78.7%** (`76.0%–80.0%`) | **-8.7 pts** | 25.6 min |
-| **`abl_rank_8`** | `train_v2.jsonl` (100%) | 922 | `r=8` (`1.90M` / `0.70%`) | 86.0% | 88.0% | 84.0% | **86.0%** (`84.0%–88.0%`) | **-1.3 pts** | 51.9 min |
-| **`abl_rank_32`** | `train_v2.jsonl` (100%) | 922 | `r=32` (`7.59M` / `2.75%`) | 90.0% | 94.0% | 94.0% | **92.7%** (`90.0%–94.0%`) | **+5.3 pts** | 50.8 min |
+| Configuration          | Dataset                 | Rows | LoRA Rank (`Trainable Params`) | Seed 42 | Seed 102 | Seed 2026 |   Mean (Min–Max Range)    | Δ vs. `v2_baseline` | Avg Train Time |
+| :--------------------- | :---------------------- | :--: | :----------------------------- | :-----: | :------: | :-------: | :-----------------------: | :-----------------: | :------------: |
+| **`v2_baseline`**      | `train_v2.jsonl` (100%) | 922  | `r=16` (`3.80M` / `1.40%`)     |  86.0%  |  90.0%   |   86.0%   | **87.3%** (`86.0%–90.0%`) |          —          |    48.9 min    |
+| **`abl_no_target200`** | `train.jsonl` (100%)    | 722  | `r=16` (`3.80M` / `1.40%`)     |  72.0%  |  70.0%   |   72.0%   | **71.3%** (`70.0%–72.0%`) |    **-16.0 pts**    |    38.5 min    |
+| **`abl_data_25pct`**   | `train_v2.jsonl` (25%)  | 230  | `r=16` (`3.80M` / `1.40%`)     |  60.0%  |  58.0%   |   60.0%   | **59.3%** (`58.0%–60.0%`) |    **-28.0 pts**    |    12.8 min    |
+| **`abl_data_50pct`**   | `train_v2.jsonl` (50%)  | 460  | `r=16` (`3.80M` / `1.40%`)     |  76.0%  |  80.0%   |   80.0%   | **78.7%** (`76.0%–80.0%`) |    **-8.7 pts**     |    25.6 min    |
+| **`abl_rank_8`**       | `train_v2.jsonl` (100%) | 922  | `r=8` (`1.90M` / `0.70%`)      |  86.0%  |  88.0%   |   84.0%   | **86.0%** (`84.0%–88.0%`) |    **-1.3 pts**     |    51.9 min    |
+| **`abl_rank_32`**      | `train_v2.jsonl` (100%) | 922  | `r=32` (`7.59M` / `2.75%`)     |  90.0%  |  94.0%   |   94.0%   | **92.7%** (`90.0%–94.0%`) |    **+5.3 pts**     |    50.8 min    |
 
 ### Key Takeaways
+
 1. **Targeted Hard Slice + Volume (`-16.0 pts` without the 200 rows):** Removing the 200 failure-mode rows (`abl_no_target200`) drops mean dev accuracy from `87.3%` to `71.3%` with non-overlapping ranges (`86–90%` vs. `70–72%`). Because this comparison varies both slice composition and row count (`922` vs. `722`), and the 200 rows targeted `v1` dev failure patterns, dev accuracy is `5.3 pts` higher than held-out test accuracy (`88.0%` vs. `82.7%`).
 2. **Data Scaling (`59.3% -> 78.7% -> 87.3%`):** Subsampling `train_v2.jsonl` shows steady gains from `230 -> 460` rows (`+19.4 pts`) and `460 -> 922` rows (`+8.6 pts`) with tight cross-seed variance (`±1–2 pts`). Because epochs were fixed at `3`, smaller subsets also ran proportionally fewer gradient steps (`87` and `174` vs. `348`), combining data volume and optimization budget.
 3. **LoRA Rank Capacity (`r=32` is promising on dev):** `r=8` retains `86.0%` (`-1.3 pts`) with half the parameters, while `r=32` (`7.59M` trainable params) reaches `92.7%` mean dev accuracy (`+5.3 pts`). Because `+5.3 pts` on `n=50` equals ~2.7 examples and seed ranges touch at `90.0%`, we treat `r=32` as promising on dev and keep `v2` (`r=16`) locked as our unbiased test benchmark.
@@ -105,10 +104,10 @@ To isolate key empirical trends, 6 configurations were trained across **3 fixed 
 
 To serve `AgentTune v2` locally inside `Mini_Clawdbot`, the merged 16-bit checkpoint was exported to **`Q8_0` GGUF** and verified against `data/dev.jsonl` (`n=50`) prior to Ollama registration:
 
-| Artifact | File Size | `dev.jsonl` Accuracy | `lookup_first` | `confusing_pairs` | M2 Metal Decode Speed | 8-Token Tool Call Latency |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `adapter_v2` (16-bit PyTorch ref) | 517.7 MB | **44/50 (88.0%)** | 8/8 (100.0%) | 7/7 (100.0%) | — | — |
-| **`agenttune-functiongemma-270m-v2-q8_0.gguf`** | **~290 MB** | **45/50 (90.0%)** | **8/8 (100.0%)** | **7/7 (100.0%)** | **141.4 tok/s** | **50.7 ms** |
+| Artifact                                        |  File Size  | `dev.jsonl` Accuracy |  `lookup_first`  | `confusing_pairs` | M2 Metal Decode Speed | 8-Token Tool Call Latency |
+| :---------------------------------------------- | :---------: | :------------------: | :--------------: | :---------------: | :-------------------: | :-----------------------: |
+| `adapter_v2` (16-bit PyTorch ref)               |  517.7 MB   |  **44/50 (88.0%)**   |   8/8 (100.0%)   |   7/7 (100.0%)    |           —           |             —             |
+| **`agenttune-functiongemma-270m-v2-q8_0.gguf`** | **~290 MB** |  **45/50 (90.0%)**   | **8/8 (100.0%)** | **7/7 (100.0%)**  |    **141.4 tok/s**    |        **50.7 ms**        |
 
 - **Exact Template & Stop-Token Parity:** Rendering `adapter_v2/chat_template.jinja` via Jinja2 in Ollama `raw: true` mode (with duplicate `<bos>` stripping and `<end_function_call>` as an explicit stop token) prevents template skew and cuts local generation latency from `1131 ms` (unstopped loop) to **`50.7 ms`**.
 - **5 Deterministic Runtime Guardrails (`Mini_Clawdbot/local_router.py`):** Every local prediction passes `<1 ms` checks for (1) allowed tool name, (2) strict JSONSchema argument keys/types, (3) ISO-8601 datetime and 5-field cron syntax, (4) live cached Slack `channel_id` / `job_id` grounding, and (5) single-call delimiter integrity—falling back automatically to Groq on any violation.
@@ -129,41 +128,41 @@ To serve `AgentTune v2` locally inside `Mini_Clawdbot`, the merged 16-bit checkp
 ```text
 agenttune/
 ├── adapter_v2/
-│   ├── adapter_config.json        # LoRA r=16 configuration
-│   └── chat_template.jinja        # Exact Gemma-3 function-calling template used at runtime
+│ ├── adapter_config.json # LoRA r=16 configuration
+│ └── chat_template.jinja # Exact Gemma-3 function-calling template used at runtime
 ├── artifacts/
-│   └── agenttune-functiongemma-270m-v2-q8_0.gguf  # Quantized local GGUF (~290 MB, gitignored)
+│ └── agenttune-functiongemma-270m-v2-q8_0.gguf # Quantized local GGUF (~290 MB, gitignored)
 ├── data/
-│   ├── tools.json                 # Exported schemas for 11 Mini_Clawdbot Slack tools
-│   ├── generate.py                # Base synthetic dataset generator (722 train / 128 val)
-│   ├── generate_v2_hard.py        # Error-targeted hard slice generator (+200 rows)
-│   ├── split.py                   # Stratified train / val / dev / test splitter
-│   ├── validate.py                # Schema, format, and anti-leakage validator
-│   ├── train.jsonl                # v1 training set (722 rows)
-│   ├── train_v2.jsonl             # v2 training set (922 rows)
-│   ├── val.jsonl                  # Validation loss split (128 rows)
-│   ├── dev.jsonl                  # Stratified dev evaluation set (50 rows)
-│   └── test.jsonl                 # Locked 110-example held-out test set
+│ ├── tools.json # Exported schemas for 11 Mini_Clawdbot Slack tools
+│ ├── generate.py # Base synthetic dataset generator (722 train / 128 val)
+│ ├── generate_v2_hard.py # Error-targeted hard slice generator (+200 rows)
+│ ├── split.py # Stratified train / val / dev / test splitter
+│ ├── validate.py # Schema, format, and anti-leakage validator
+│ ├── train.jsonl # v1 training set (722 rows)
+│ ├── train_v2.jsonl # v2 training set (922 rows)
+│ ├── val.jsonl # Validation loss split (128 rows)
+│ ├── dev.jsonl # Stratified dev evaluation set (50 rows)
+│ └── test.jsonl # Locked 110-example held-out test set
 ├── eval/
-│   ├── SPEC.md                    # Formal grading specification and rules
-│   └── score.py                   # Native FunctionGemma parser + deterministic scorer
+│ ├── SPEC.md # Formal grading specification and rules
+│ └── score.py # Native FunctionGemma parser + deterministic scorer
 ├── notebooks/
-│   └── 01_baseline.ipynb          # Colab/Kaggle training, inference, and scoring pipeline
+│ └── 01_baseline.ipynb # Colab/Kaggle training, inference, and scoring pipeline
 ├── scripts/
-│   └── run_ablation.py            # Config-driven multi-seed ablation runner
+│ └── run_ablation.py # Config-driven multi-seed ablation runner
 ├── results/
-│   ├── baselines.md               # Stage 1 base vs. cloud teacher comparison
-│   ├── errors.md                  # Stage 3/4 error audit & lexical vs. functional breakdown
-│   ├── ablations.md               # Stage 5 18-run ablation report
-│   ├── quant_eval_summary.json    # Stage 6 F16 vs. Q8_0 GGUF dev.jsonl verification
-│   ├── pred_base.jsonl            # Raw outputs and latencies for Base FunctionGemma-270M
-│   ├── pred_groq.jsonl            # Raw outputs and latencies for Groq ceiling baseline
-│   ├── pred_v1_dev.jsonl          # v1 dev predictions (37/50)
-│   ├── pred_v2_test.jsonl         # v2 locked test predictions (91/110 strict)
-│   ├── v1_config.md / v2_config.md
-│   └── v1_dev_eval.json / v2_test_eval.json
-├── Modelfile                      # Ollama configuration (temperature=0, <end_function_call> stop)
-├── decisions.md                   # Engineering decisions and experimental trade-offs log
+│ ├── baselines.md # Stage 1 base vs. cloud teacher comparison
+│ ├── errors.md # Stage 3/4 error audit & lexical vs. functional breakdown
+│ ├── ablations.md # Stage 5 18-run ablation report
+│ ├── quant_eval_summary.json # Stage 6 F16 vs. Q8_0 GGUF dev.jsonl verification
+│ ├── pred_base.jsonl # Raw outputs and latencies for Base FunctionGemma-270M
+│ ├── pred_groq.jsonl # Raw outputs and latencies for Groq ceiling baseline
+│ ├── pred_v1_dev.jsonl # v1 dev predictions (37/50)
+│ ├── pred_v2_test.jsonl # v2 locked test predictions (91/110 strict)
+│ ├── v1_config.md / v2_config.md
+│ └── v1_dev_eval.json / v2_test_eval.json
+├── Modelfile # Ollama configuration (temperature=0, <end_function_call> stop)
+├── decisions.md # Engineering decisions and experimental trade-offs log
 └── README.md
 ```
 
@@ -197,5 +196,3 @@ ollama list
 - [x] **Stage 4:** Run error analysis (`errors.md`), cure prompt leakage + hard slices (`train_v2.jsonl`), reach `88.0%` dev, and evaluate `v2` once on `test.jsonl` (`82.7%` strict).
 - [x] **Stage 5:** Execute 18 controlled ablation runs (6 configs × 3 seeds) analyzing targeted curation + volume (`-16.0 pts`), data/step scaling (`59.3% -> 87.3%`), and LoRA rank (`r=8` vs. `r=16` vs. `r=32`).
 - [x] **Stage 6:** Export `Q8_0` GGUF (`45/50 = 90.0%` on `dev.jsonl`), serve locally via Ollama on MacBook Air M2 (`50.7 ms`), and wire into `Mini_Clawdbot` with 5 deterministic guardrails + Groq fallback.
-EOF
-head -n 25 README.md
