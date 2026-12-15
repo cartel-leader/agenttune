@@ -1,0 +1,9 @@
+FROM ./artifacts/agenttune-functiongemma-270m-v2-q8_0.gguf
+
+PARAMETER temperature 0
+PARAMETER top_p 1
+PARAMETER num_ctx 2048
+PARAMETER num_predict 160
+PARAMETER stop "<end_function_call>"
+PARAMETER stop "<end_of_turn>"
+PARAMETER stop "<eos>"
