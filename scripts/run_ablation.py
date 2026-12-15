@@ -6,12 +6,14 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
+import unsloth
+from unsloth import FastLanguageModel
+from unsloth.chat_templates import train_on_responses_only
+
 import torch
 from datasets import Dataset
 from tqdm.auto import tqdm
 from trl import SFTConfig, SFTTrainer
-from unsloth import FastLanguageModel
-from unsloth.chat_templates import train_on_responses_only
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -93,6 +95,7 @@ def run_single_seed(
     lr: float = 2e-4,
     epochs: int = 3,
 ):
+    assert torch.cuda.is_available(), 'No GPU! Switch Colab to Runtime -> Change runtime type -> T4 GPU.'
     run_dir = out_root / run_name / f"seed_{seed}"
     score_file = run_dir / "score_dev.json"
     if score_file.exists():
@@ -132,6 +135,9 @@ def run_single_seed(
     train_ds = Dataset.from_list([format_row(r, tokenizer, tools) for r in train_rows])
     val_ds = Dataset.from_list([format_row(r, tokenizer, tools) for r in val_rows])
 
+    steps_per_epoch = max(1, (len(train_rows) + 7) // 8)
+    warmup_steps = max(1, round(0.06 * steps_per_epoch * epochs))
+
     args = SFTConfig(
         output_dir=f"/tmp/abl_{run_name}_s{seed}",
         dataset_text_field="text",
@@ -141,7 +147,7 @@ def run_single_seed(
         gradient_accumulation_steps=2,
         num_train_epochs=epochs,
         learning_rate=lr,
-        warmup_ratio=0.06,
+        warmup_steps=warmup_steps,
         lr_scheduler_type="cosine",
         optim="adamw_8bit",
         weight_decay=0.01,
